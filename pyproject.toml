@@ -1,0 +1,28 @@
+[project]
+name = "nagini"
+version = "0.1.0"
+description = "Python-based defense proxy"
+authors = [
+    {name = "eend",email = "eend@eend.eend"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "mitmproxy (>=12.1.2,<13.0.0)",
+    "pydantic (>=2.11.7,<3.0.0)",
+    "pydantic-settings (>=2.10.1,<3.0.0)",
+    "pyyaml (>=6.0.2,<7.0.0)",
+    "python-json-logger (>=3.3.0,<4.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+nagini = "nagini.main:main"
+[dependency-groups]
+dev = [
+    "python-lsp-server[all] (>=1.13.1,<2.0.0)"
+]

@@ -1,0 +1,21 @@
+regexes:
+
+  general:
+    forbidden:
+    - name: RCE
+      value: ((;|'|\").*(bash|zsh|nc|whoami|id|tar))
+
+  paths:
+  - name: Disallow login as admin
+    endpoint: /admin/login
+    methods: ["POST"]
+
+  alert:
+  - name: Alert if the suspicious strings appear in the response body
+    regex: (secret|token|flag|magic)
+    
+
+  user-agents:
+    forbidden:
+      - name: stop-scripted-user-agents
+        value: ((p|j)ython|wget|curl)
